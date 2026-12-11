@@ -1005,11 +1005,11 @@ const NEW = [
     r: "Planning / Design / Animation", tool: "Cinema 4D / After Effects / Octane", roles: ["Planning", "Design", "Animation"],
     desc: "2025 CES를 위한 롯데 부스 디스플레이 영상 작업을 진행했습니다.\n4개의 기둥이 서로 연결되어 보이는 스크린 작업을 통해, 타이포그래피, 텐션감 있는 바운스 공 모션, 텍스트 모션을 조합하여 역동적이고 임팩트 있는 비주얼을 완성했습니다.",
     links: [["Behance", "https://www.behance.net/gallery/233167561/CES2025"]] },
-  { id: "maeil", c: "campaign", t: "매일유업 | MILK REMIX", s: "Character CM Song Film", co: "(주)한컴유디엠", d: "2026.12", f: "AI Film", ai: true, ph: false, img: "img/p-maeil.jpg",
+  { id: "maeil", p: 100, c: "campaign", t: "매일유업 | MILK REMIX", s: "Character CM Song Film", co: "(주)한컴유디엠", d: "2026.12", f: "AI Film", ai: true, ph: false, img: "img/p-maeil.jpg",
     r: "시장조사 / 브랜드 분석 / 콘셉트 기획 / 카피라이팅 / 캐릭터 디자인 / 스토리보드 / 영상 연출 / AI 콘텐츠 제작 / 편집 및 후반 작업", roles: ["Concept Planning", "Character Design", "Film Direction"] },
-  { id: "maeil2", c: "campaign", t: "매일유업 | 앱솔루트 산양100", s: "From Meadow to Home · AI Product Film", co: "(주)한컴유디엠", d: "2026.12", f: "9:16", ai: true, ph: false, img: "img/p-ms.jpg",
+  { id: "maeil2", p: 100, c: "campaign", t: "매일유업 | 앱솔루트 산양100", s: "From Meadow to Home · AI Product Film", co: "(주)한컴유디엠", d: "2026.12", f: "9:16", ai: true, ph: false, img: "img/p-ms.jpg",
     r: "콘셉트 기획 / 스토리보드 / AI 영상 제작 / 이미지 보정", roles: ["Concept Planning", "Storyboard", "AI Film"] },
-  { id: "maeil3", c: "product", t: "매일유업 | 제품 시트", s: "AI Product Sheet · 8종", co: "(주)한컴유디엠", d: "2026.12", f: "Product Sheet", ai: true, ph: false, img: "img/p-mp.jpg",
+  { id: "maeil3", p: 100, c: "product", t: "매일유업 | 제품 시트", s: "AI Product Sheet · 8종", co: "(주)한컴유디엠", d: "2026.12", f: "Product Sheet", ai: true, ph: false, img: "img/p-mp.jpg",
     r: "제품 시트 제작", roles: ["Product Sheet", "AI Image"] },
   { id: "gs", c: "campaign", t: "GS SHOP", s: "Chuseok Seasonal Promotion", co: "(주)한컴유디엠", d: "2026", f: "Key Visual", ai: true, ph: false, img: "img/gs-wide.jpg",
     roles: ["Proposal", "Key Visual Direction", "AI Image Production"],
@@ -1434,6 +1434,7 @@ const maeilHTML = () => { const w = byId.maeil; return `
       <dl class="pd-dl">
         <dt>DATE</dt><dd>${esc(w.d)}</dd>
         <dt>ROLE</dt><dd>${metaHTML(w.r).replaceAll("</span> / ", " ·</span> ").replaceAll(" / ", " · ")}</dd>
+      <dt>WORK</dt><dd>기여도 ${w.p}%</dd>
       </dl>
     </div>
     <section class="aq-sec">
@@ -1459,6 +1460,11 @@ const mpHTML = () => { const w = byId.maeil3; return `
       <div class="mono"><span class="co now">(주)한컴유디엠</span> ${esc(w.d)} · Product Sheet ${tag("43")}</div>
       <h4><span class="nb">매일유업 |</span> <span class="nb">제품 시트</span></h4>
       <p>매일유업 제품 8종을 <span class="nb">여러 각도로 정리한 제품 시트입니다.</span> 영상과 이미지를 만들 때 <span class="nb">제품의 형태와 라벨, 색을</span> <span class="nb">일관되게 유지하는 기준으로</span> <span class="nb">활용합니다.</span></p>
+      <dl class="pd-dl">
+        <dt>DATE</dt><dd>${esc(w.d)}</dd>
+        <dt>ROLE</dt><dd>${metaHTML(w.r)}</dd>
+        <dt>WORK</dt><dd>기여도 ${w.p}%</dd>
+      </dl>
     </div>
     <div class="ms-two">${MP.map((t, i) => `<figure class="sf-fig"><img src="img/mp-${i + 1}.jpg" width="1400" height="788" alt="${t} 제품 시트" loading="lazy"><figcaption><b>${String(i + 1).padStart(2, "0")}</b>${t}</figcaption></figure>`).join("")}</div>
   </article>`; };
@@ -1476,6 +1482,7 @@ const sanyangHTML = () => { const w = byId.maeil2; return `
         <dl class="pd-dl">
           <dt>DATE</dt><dd>${esc(w.d)}</dd>
           <dt>ROLE</dt><dd>${metaHTML(w.r).replaceAll("</span> / ", " ·</span> ").replaceAll(" / ", " · ")}</dd>
+        <dt>WORK</dt><dd>기여도 ${w.p}%</dd>
         </dl>
       </div>
     </div>
