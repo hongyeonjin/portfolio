@@ -985,7 +985,7 @@ const OLD = { "04":"stage","05":"stage","06":"stage","07":"stage",
   "11":"title","13":"title","14":"title","16":"title","15":"title","17":"title","10":"title",
   "08":"3d","09":"3d","22":"3d","24":"3d", "18":"campaign","19":"product","21":"human" };
 const ORDER = ["04","05","06","07","ces","11","12","13","14","16","15","17","10","09","22","08","dim","24",
-  "maeil","maeil2","gs","kreassive","bx","skinfood","olive","18","bhc","hancom","skin1004","primera","maeil3","aquapick","19","itsskin","teazen","chasing","drcos","drcos2","21"];
+  "maeil","maeil2","maeil3","gs","kreassive","bx","skinfood","olive","18","bhc","hancom","skin1004","primera","aquapick","19","itsskin","teazen","chasing","drcos","drcos2","21"];
 const SUBT = { "18": "Winter Campaign · AI 광고 엔딩 비주얼", "19": "AI Beauty / Viral Visuals" };
 const OLD_ROLES = { "18":["Concept","AI Image","AI Video","Edit"], "19":["AI Visual","AI Video","Motion"], "21":["AI Direction","Compositing"], "23":["Motion"] };
 for (let i = W.length - 1; i >= 0; i--) if (!OLD[W[i].id]) W.splice(i, 1);
@@ -1009,7 +1009,7 @@ const NEW = [
     r: "시장조사 / 브랜드 분석 / 콘셉트 기획 / 카피라이팅 / 캐릭터 디자인 / 스토리보드 / 영상 연출 / AI 콘텐츠 제작 / 편집 및 후반 작업", roles: ["Concept Planning", "Character Design", "Film Direction"] },
   { id: "maeil2", p: 100, c: "campaign", t: "매일유업 | 앱솔루트 산양100", s: "From Meadow to Home · AI Product Film", co: "(주)한컴유디엠", d: "2026.12", f: "9:16", ai: true, ph: false, img: "img/p-ms.jpg",
     r: "콘셉트 기획 / 스토리보드 / AI 영상 제작 / 이미지 보정", roles: ["Concept Planning", "Storyboard", "AI Film"] },
-  { id: "maeil3", p: 100, c: "product", t: "매일유업 | 제품 시트", s: "AI Product Sheet · 8종", co: "(주)한컴유디엠", d: "2026.12", f: "Product Sheet", ai: true, ph: false, img: "img/p-mp.jpg",
+  { id: "maeil3", p: 100, c: "campaign", t: "매일유업 | 제품 시트", s: "AI Product Sheet · 8종", co: "(주)한컴유디엠", d: "2026.12", f: "Product Sheet", ai: true, ph: false, img: "img/p-mp.jpg",
     r: "제품 시트 제작", roles: ["Product Sheet", "AI Image"] },
   { id: "gs", c: "campaign", t: "GS SHOP", s: "Chuseok Seasonal Promotion", co: "(주)한컴유디엠", d: "2026", f: "Key Visual", ai: true, ph: false, img: "img/gs-wide.jpg",
     roles: ["Proposal", "Key Visual Direction", "AI Image Production"],
