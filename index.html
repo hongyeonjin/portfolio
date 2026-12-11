@@ -83,11 +83,10 @@ nav a:hover { color: var(--text); }
 .timeline { margin-top: clamp(40px, 6vw, 72px); border-block: 1px solid var(--line); position: relative; overflow: hidden; }
 .ruler { display: flex; justify-content: space-between; padding: 8px var(--gutter); border-bottom: 1px solid var(--line); }
 .ruler .tc { color: var(--accent-2); font-variant-numeric: tabular-nums; }
-.track { display: flex; gap: 6px; width: max-content; padding-block: 10px; animation: roll 70s linear infinite; }
+.track { display: flex; gap: 6px; width: max-content; padding-block: 10px; will-change: transform; }
 .track img { height: clamp(90px, 13vw, 170px); width: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: 3px; opacity: .85; }
 .playhead { position: absolute; top: 0; bottom: 0; left: 38%; width: 2px; background: var(--accent); box-shadow: 0 0 14px var(--accent); pointer-events: none; }
 .playhead::before { content: ""; position: absolute; top: 0; left: -6px; border: 7px solid transparent; border-top-color: var(--accent); }
-@keyframes roll { to { transform: translateX(-50%); } }
 
 /* section heads */
 section { padding-block: clamp(64px, 9vw, 120px) 0; }
@@ -271,9 +270,9 @@ dialog::backdrop { background: rgba(8,7,6,.82); backdrop-filter: blur(4px); }
   nav a.hide-s { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .track { animation: none; }
   .card img, .short img { transition: none; }
   html { scroll-behavior: auto; }
+  .timeline { overflow-x: auto; }
 }
 .card img[src*="ig-"] { object-position: top; }
 #d-img[src*="ig-"] { object-fit: contain; object-position: top; background: #fff; }
@@ -1145,10 +1144,19 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 // timecode at 24fps
 const tc = $("#tc"), t0 = performance.now();
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// showreel strip: driven from here because iOS Safari froze the CSS % animation on a strip filled after load
+let rollW = 0, rollAt = -1e9;
+function roll(now) {
+  const el = $("#track"), n = el.children.length;
+  if (!n || reduce) return;
+  if (now - rollAt > 1000) { rollAt = now; rollW = el.children[n / 2].offsetLeft - el.children[0].offsetLeft; }
+  if (rollW) el.style.transform = `translate3d(${-((now - t0) / 70000 % 1) * rollW}px,0,0)`;
+}
 function tick(now) {
   const f = Math.floor((now - t0) / (1000 / 24));
   const pad = n => String(n).padStart(2, "0");
   tc.textContent = `${pad(Math.floor(f / 86400) % 24)}:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`;
+  roll(now);
   if (!reduce) requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
