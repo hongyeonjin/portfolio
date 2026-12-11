@@ -560,6 +560,10 @@ body.slots .slot { display: block; }
   .sf-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sf-ooh { grid-template-columns: minmax(0, 1fr); }
 }
+/* MAEIL MILK REMIX */
+.mm-intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s10); align-items: start; }
+.mm .sf-fig img { background: transparent; }
+@media (max-width: 820px) { .mm-intro { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
 /* Kreassive OOH */
 .kr-v { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
 .kr-v.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
@@ -966,7 +970,7 @@ const OLD = { "04":"stage","05":"stage","06":"stage","07":"stage",
   "11":"title","13":"title","14":"title","16":"title","15":"title","17":"title","10":"title",
   "08":"3d","09":"3d","22":"3d","24":"3d", "18":"campaign","19":"product","21":"human" };
 const ORDER = ["04","05","06","07","ces","11","12","13","14","16","15","17","10","09","22","08","dim","24",
-  "gs","kreassive","bx","skinfood","olive","18","bhc","hancom","skin1004","primera","aquapick","19","itsskin","teazen","chasing","drcos","drcos2","21"];
+  "maeil","gs","kreassive","bx","skinfood","olive","18","bhc","hancom","skin1004","primera","aquapick","19","itsskin","teazen","chasing","drcos","drcos2","21"];
 const SUBT = { "18": "Winter Campaign · AI 광고 엔딩 비주얼", "19": "AI Beauty / Viral Visuals" };
 const OLD_ROLES = { "18":["Concept","AI Image","AI Video","Edit"], "19":["AI Visual","AI Video","Motion"], "21":["AI Direction","Compositing"], "23":["Motion"] };
 for (let i = W.length - 1; i >= 0; i--) if (!OLD[W[i].id]) W.splice(i, 1);
@@ -986,6 +990,8 @@ const NEW = [
     r: "Planning / Design / Animation", tool: "Cinema 4D / After Effects / Octane", roles: ["Planning", "Design", "Animation"],
     desc: "2025 CES를 위한 롯데 부스 디스플레이 영상 작업을 진행했습니다.\n4개의 기둥이 서로 연결되어 보이는 스크린 작업을 통해, 타이포그래피, 텐션감 있는 바운스 공 모션, 텍스트 모션을 조합하여 역동적이고 임팩트 있는 비주얼을 완성했습니다.",
     links: [["Behance", "https://www.behance.net/gallery/233167561/CES2025"]] },
+  { id: "maeil", c: "campaign", t: "매일유업 | MILK REMIX", s: "Character CM Song Film", co: "(주)한컴유디엠", d: "2026.12", f: "AI Film", ai: true, ph: false, img: "img/p-maeil.jpg",
+    r: "시장조사 / 브랜드 분석 / 콘셉트 기획 / 카피라이팅 / 캐릭터 디자인 / 스토리보드 / 영상 연출 / AI 콘텐츠 제작 / 편집 및 후반 작업", roles: ["Concept Planning", "Character Design", "Film Direction"] },
   { id: "gs", c: "campaign", t: "GS SHOP", s: "Chuseok Seasonal Promotion", co: "(주)한컴유디엠", d: "2026", f: "Key Visual", ai: true, ph: false, img: "img/gs-wide.jpg",
     roles: ["Proposal", "Key Visual Direction", "AI Image Production"],
     desc: "Led the key visual direction for a competitive agency proposal and developed AI-generated seasonal campaign imagery. 경쟁 비딩 제안에서 키비주얼 방향을 주도해 수주에 성공했고, 이후 추석 시즌 프로모션용 AI 캠페인 이미지를 제작했습니다." },
@@ -1074,7 +1080,7 @@ $("#track").innerHTML = strip + strip;
 const SLOT = { vital: "01", itsskin: "02", teazen: "03", gs: "04",
   "04": "05", "05": "06", "06": "07", "07": "08", "11": "09", "13": "10", "14": "11", "16": "12", "15": "13", "17": "14", "10": "15",
   "08": "16", "09": "17", dim: "18", "24": "19", "18": "20", bhc: "21", kreassive: "22", bx: "40", hancom: "24",
-  skin1004: "25", primera: "26", aquapick: "27", olive: "28", "19": "29", chasing: "30", kmong: "31", drcos: "32", drcos2: "33", "21": "34", ces: "35", skinfood: "36", "22": "39" };
+  skin1004: "25", primera: "26", aquapick: "27", olive: "28", "19": "29", chasing: "30", kmong: "31", drcos: "32", drcos2: "33", "21": "34", ces: "35", skinfood: "36", "22": "39", maeil: "41" };
 const tag = c => `<i class="slot">${c}</i>`;
 const card = w => `
   <button class="card" type="button" data-id="${w.id}">
@@ -1393,6 +1399,37 @@ const skinfoodHTML = () => `
       <div class="sf-pages">${SF_PAGES.map(([p, t]) => `<figure class="sf-fig"><img src="img/sf-p${p}.jpg" alt="제안서 페이지: ${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div>
     </section>
   </article>`;
+// MAEIL MILK REMIX: CM song character film
+const MM_FRAMES = ["나 우유 좀 아는 소","우유 좋은데 배가 좀 부담돼?","걱정 마 매일의 방식으로 바로 체인지~","특허 UF 공법으로 유당만 쏙!","유당은 ZERO~!","고소한 맛은 그대로~","MILK REMIX","매일 소화가 잘되는 우유~"];
+const maeilHTML = () => { const w = byId.maeil; return `
+  <article class="aq mm">
+    <div class="sw"><video class="sf-film" src="img/mm-film.mp4" poster="img/mm-poster.jpg" controls playsinline preload="none" aria-label="매일유업 MILK REMIX 영상"></video>${tag("41")}</div>
+    <div class="mm-intro">
+      <div class="aq-text">
+        <div class="mono"><span class="co now">(주)한컴유디엠</span> ${esc(w.d)} · AI Film</div>
+        <h4><span class="nb">매일유업 |</span> <span class="nb">MILK REMIX</span></h4>
+        <p>시장조사와 브랜드 분석을 시작으로 <span class="nb">콘셉트 기획,</span> <span class="nb">카피라이팅,</span> <span class="nb">캐릭터 디자인,</span> 스토리보드, <span class="nb">영상 연출 및 최종 제작까지</span> <span class="nb">전 과정을 주도한 프로젝트입니다.</span></p>
+        <p><span class="nb">UF 공법을</span> 통한 유당 제거라는 제품의 기술적 특징을 <span class="nb">쉽고 재미있게 전달하기 위해</span> <span class="nb">중독성 있는 CM송과</span> <span class="nb">캐릭터를 활용한 콘텐츠를</span> <span class="nb">기획했습니다.</span></p>
+        <p>특히 <span class="nb">CM송의 가사와 비트에 맞춰</span> <span class="nb">캐릭터의 움직임,</span> <span class="nb">다이내믹한 카메라 앵글과 무빙,</span> <span class="nb">화면 전환에 디테일을 더해</span> <span class="nb">영상의 리듬감과</span> <span class="nb">몰입도를 높였습니다.</span> <span class="nb">2D 캐릭터와</span> <span class="nb">실사 공간,</span> <span class="nb">3D 모션그래픽,</span> <span class="nb">생성형 AI를 결합해</span> <span class="nb">제품의 정보 전달과</span> <span class="nb">시각적 재미를 동시에</span> <span class="nb">담아냈습니다.</span></p>
+      </div>
+      <dl class="pd-dl">
+        <dt>DATE</dt><dd>${esc(w.d)}</dd>
+        <dt>ROLE</dt><dd>${metaHTML(w.r).replaceAll("</span> / ", " ·</span> ").replaceAll(" / ", " · ")}</dd>
+      </dl>
+    </div>
+    <section class="aq-sec">
+      <div class="aq-label"><b>01</b>Character<span>우유 좀 아는 소</span></div>
+      <figure class="sf-fig"><img src="img/mm-char.jpg" width="1672" height="941" alt="볼캡과 후드를 입은 소 캐릭터의 정면, 측면, 후면 시트" loading="lazy"><figcaption><b>Sheet</b>캐릭터 시트</figcaption></figure>
+    </section>
+    <section class="aq-sec">
+      <div class="aq-label"><b>02</b>Storyboard<span>기획 단계 스토리보드</span></div>
+      <figure class="sf-fig"><img src="img/mm-board.jpg" width="1672" height="941" alt="기획 단계 스토리보드 9개 장면" loading="lazy"></figure>
+    </section>
+    <section class="aq-sec">
+      <div class="aq-label"><b>03</b>Key Scenes<span>CM송 가사로 이어지는 장면</span></div>
+      <div class="sf-frames">${MM_FRAMES.map((t, i) => `<figure class="sf-fig"><img src="img/mm-f${i + 1}.jpg" width="960" height="540" alt="${t}" loading="lazy"><figcaption><b>0${i + 1}</b>${t}</figcaption></figure>`).join("")}</div>
+    </section>
+  </article>`; };
 // Kreassive: landmark × product CGI OOH, then the sourcing → shipping brand film
 const KR_V = (src, alt, cap, b) => `<figure class="sf-fig"><video src="img/${src}.mp4" poster="img/${src}.jpg" muted loop playsinline autoplay preload="none" aria-label="${alt}"></video><figcaption><b>${b}</b>${cap}</figcaption></figure>`;
 const kreassiveHTML = () => `
@@ -1624,7 +1661,7 @@ const metaHTML = t => {
   if (p.length > 1 && p[p.length - 1].length <= 8) p.splice(-2, 2, p[p.length - 2] + " / " + p[p.length - 1]);
   return p.map(x => `<span class="nb">${x}</span>`).join(" / ");
 };
-const view0 = id => IGP[id] ? caseHTML(id) + (id === "teazen" ? tzSeries() : id === "chasing" ? crFeature() : "") : id === "gs" ? gsFeature : id === "skinfood" ? skinfoodHTML() : id === "kreassive" ? kreassiveHTML() : id === "bx" ? bxHTML() : id === "aquapick" ? aquaHTML() : id === "primera" ? primeraHTML() : id === "olive" ? oliveHTML() : detail(byId[id]);
+const view0 = id => IGP[id] ? caseHTML(id) + (id === "teazen" ? tzSeries() : id === "chasing" ? crFeature() : "") : id === "maeil" ? maeilHTML() : id === "gs" ? gsFeature : id === "skinfood" ? skinfoodHTML() : id === "kreassive" ? kreassiveHTML() : id === "bx" ? bxHTML() : id === "aquapick" ? aquaHTML() : id === "primera" ? primeraHTML() : id === "olive" ? oliveHTML() : detail(byId[id]);
 const view = id => view0(id) + scHTML(id) + (id === "vital" ? vbExtra() : "");
 
 $("#chapters").innerHTML = CH.map(ch => `
