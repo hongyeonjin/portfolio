@@ -1048,7 +1048,7 @@ const OLD = { "04":"stage","05":"stage","06":"stage","07":"stage",
   "11":"title","13":"title","14":"title","16":"title","15":"title","17":"title","10":"title",
   "08":"3d","09":"3d","22":"3d","24":"3d", "18":"campaign","19":"product","21":"human" };
 const ORDER = ["04","05","06","07","ces","11","12","13","14","16","15","17","10","09","22","08","dim","24",
-  "maeil","maeil2","maeil3","gs","kreassive","bx","skinfood","olive","18","bhc","hancom","skin1004","primera","aquapick","19","itsskin","teazen","chasing","drcos","drcos2","21"];
+  "maeil","maeilbf","maeil2","gs","kreassive","bx","skinfood","olive","18","bhc","hancom","skin1004","primera","aquapick","19","itsskin","teazen","chasing","drcos","drcos2","21"];
 const SUBT = { "18": "Winter Campaign · AI 광고 엔딩 비주얼", "19": "AI Beauty / Viral Visuals" };
 const OLD_ROLES = { "18":["Concept","AI Image","AI Video","Edit"], "19":["AI Visual","AI Video","Motion"], "21":["AI Direction","Compositing"], "23":["Motion"] };
 for (let i = W.length - 1; i >= 0; i--) if (!OLD[W[i].id]) W.splice(i, 1);
@@ -1070,10 +1070,10 @@ const NEW = [
     links: [["Behance", "https://www.behance.net/gallery/233167561/CES2025"]] },
   { id: "maeil", p: 100, c: "campaign", t: "매일유업 | MILK REMIX", s: "Character CM Song Film", co: "(주)한컴유디엠", d: "2026.12", f: "AI Film", ai: true, ph: false, img: "img/p-maeil.jpg",
     r: "시장조사 / 브랜드 분석 / 콘셉트 기획 / 카피라이팅 / 캐릭터 디자인 / 스토리보드 / 영상 연출 / AI 콘텐츠 제작 / 편집 및 후반 작업", roles: ["Concept Planning", "Character Design", "Film Direction"] },
+  { id: "maeilbf", p: 50, c: "campaign", t: "매일유업 | 브랜드 필름", s: "매일, 있는 그대로 · AI Brand Film", co: "(주)한컴유디엠", d: "2026.12", f: "16:9", ai: true, ph: false, img: "img/p-bf.jpg",
+    r: "AI 영상 제작 / 화면 합성 / 제품 시트 제작", roles: ["AI Film", "Compositing", "Product Sheet"] },
   { id: "maeil2", p: 100, c: "campaign", t: "매일유업 | 앱솔루트 산양100", s: "From Meadow to Home · AI Product Film", co: "(주)한컴유디엠", d: "2026.12", f: "9:16", ai: true, ph: false, img: "img/p-ms.jpg",
     r: "콘셉트 기획 / 스토리보드 / AI 영상 제작 / 이미지 보정", roles: ["Concept Planning", "Storyboard", "AI Film"] },
-  { id: "maeil3", p: 100, c: "campaign", t: "매일유업 | 제품 시트", s: "AI Product Sheet · 8종", co: "(주)한컴유디엠", d: "2026.12", f: "Product Sheet", ai: true, ph: false, img: "img/p-mp.jpg",
-    r: "제품 시트 제작", roles: ["Product Sheet", "AI Image"] },
   { id: "gs", c: "campaign", t: "GS SHOP", s: "Chuseok Seasonal Promotion", co: "(주)한컴유디엠", d: "2026", f: "Key Visual", ai: true, ph: false, img: "img/gs-wide.jpg",
     roles: ["Proposal", "Key Visual Direction", "AI Image Production"],
     desc: "Led the key visual direction for a competitive agency proposal and developed AI-generated seasonal campaign imagery. 경쟁 비딩 제안에서 키비주얼 방향을 주도해 수주에 성공했고, 이후 추석 시즌 프로모션용 AI 캠페인 이미지를 제작했습니다." },
@@ -1162,7 +1162,7 @@ $("#track").innerHTML = strip + strip;
 const SLOT = { vital: "01", itsskin: "02", teazen: "03", gs: "04",
   "04": "05", "05": "06", "06": "07", "07": "08", "11": "09", "13": "10", "14": "11", "16": "12", "15": "13", "17": "14", "10": "15",
   "08": "16", "09": "17", dim: "18", "24": "19", "18": "20", bhc: "21", kreassive: "22", bx: "40", hancom: "24",
-  skin1004: "25", primera: "26", aquapick: "27", olive: "28", "19": "29", chasing: "30", kmong: "31", drcos: "32", drcos2: "33", "21": "34", ces: "35", skinfood: "36", "22": "39", maeil: "41", maeil2: "42", maeil3: "43" };
+  skin1004: "25", primera: "26", aquapick: "27", olive: "28", "19": "29", chasing: "30", kmong: "31", drcos: "32", drcos2: "33", "21": "34", ces: "35", skinfood: "36", "22": "39", maeil: "41", maeilbf: "45", maeil2: "42" };
 const tag = c => `<i class="slot">${c}</i>`;
 const card = w => `
   <button class="card" type="button" data-id="${w.id}">
@@ -1517,19 +1517,50 @@ const maeilHTML = () => { const w = byId.maeil; return `
 const MS_FLOW = ["산양이 노니는 초원", "젖병을 든 손의 등장", "같은 구도로 바뀐 거실", "식탁 위에 놓인 젖병"];
 const MS_FIG = (k, h, b, cap, alt) => `<figure class="sf-fig"><a href="img/ms-${k}.jpg" target="_blank" rel="noopener" aria-label="${cap}, 크게 보기"><img src="img/ms-${k}.jpg" width="2000" height="${h}" alt="${alt}" loading="lazy"></a><figcaption><b>${b}</b>${cap}</figcaption></figure>`;
 const MP = ["소화가 잘되는 우유 190mL", "소화가 잘되는 우유 930mL", "앱솔루트 프리미엄 산양", "매일두유 99.9", "어메이징 오트", "상하목장 유기농우유", "셀렉스 프로핏", "앱솔루트 일회용 니플"];
-const mpHTML = () => { const w = byId.maeil3; return `
-  <article class="aq mp">
-    <div class="aq-text">
-      <div class="mono"><span class="co now">(주)한컴유디엠</span> ${esc(w.d)} · Product Sheet ${tag("43")}</div>
-      <h4><span class="nb">매일유업 |</span> <span class="nb">제품 시트</span></h4>
-      <p>매일유업 제품 8종을 <span class="nb">여러 각도로 정리한 제품 시트입니다.</span> 영상과 이미지를 만들 때 <span class="nb">제품의 형태와 라벨, 색을</span> <span class="nb">일관되게 유지하는 기준으로</span> <span class="nb">활용합니다.</span></p>
+// MAEIL brand film: one person's day, shot-like realism, with the product sheets made for it
+const BF_FRAMES = ["늦잠에서 깬 아침", "서두르는 출근 준비", "두유를 마시며 나서는 길", "버스에 실린 제품 광고", "업무 중 마시는 한 모금", "집에 돌아와 쉬는 시간", "우유 팩에 심은 새싹", "냉장고 속 그릭요거트"];
+const bfHTML = () => { const w = byId.maeilbf; return `
+  <article class="aq mm bf">
+    <div class="sw"><video class="sf-film" src="img/bf-film.mp4" poster="img/bf-poster.jpg" controls playsinline preload="none" aria-label="매일유업 브랜드 필름, 매일 있는 그대로 영상"></video>${tag("45")}</div>
+    <div class="mm-intro">
+      <div class="aq-text">
+        <div class="mono"><span class="co now">(주)한컴유디엠</span> ${esc(w.d)} · AI Film</div>
+        <h4><span class="nb">매일유업 |</span> <span class="nb">브랜드 필름</span></h4>
+        <div class="pd-hl bx-hl">매일, 있는 그대로</div>
+        <p>늦잠으로 시작한 바쁜 아침부터 <span class="nb">편안한 저녁까지,</span> <span class="nb">한 사람의 하루를 따라가며</span> <span class="nb">매일유업 제품이</span> <span class="nb">일상에 자연스럽게</span> <span class="nb">함께하는 모습을 담은</span> <span class="nb">브랜드 필름입니다.</span></p>
+        <p>가장 공들인 부분은 <b class="nb">실사 느낌</b>입니다. <span class="nb">인물의 표정과 움직임,</span> <span class="nb">시간대에 따라 달라지는 빛,</span> <span class="nb">생활감 있는 공간까지</span> <span class="nb">실제로 촬영한 영상처럼</span> <span class="nb">보이도록 다듬었습니다.</span></p>
+      </div>
       <dl class="pd-dl">
         <dt>DATE</dt><dd>${esc(w.d)}</dd>
-        <dt>ROLE</dt><dd>${metaHTML(w.r)}</dd>
+        <dt>ROLE</dt><dd>${metaHTML(w.r).replaceAll("</span> / ", " ·</span> ").replaceAll(" / ", " · ")}</dd>
         <dt>WORK</dt><dd>기여도 ${w.p}%</dd>
       </dl>
     </div>
-    <div class="ms-two">${MP.map((t, i) => `<figure class="sf-fig"><img src="img/mp-${i + 1}.jpg" width="1400" height="788" alt="${t} 제품 시트" loading="lazy"><figcaption><b>${String(i + 1).padStart(2, "0")}</b>${t}</figcaption></figure>`).join("")}</div>
+    <section class="aq-sec">
+      <div class="aq-label"><b>01</b>Key Scenes<span>아침부터 저녁까지 이어지는 하루</span></div>
+      <div class="sf-frames">${BF_FRAMES.map((t, i) => `<figure class="sf-fig"><img src="img/bf-f${i + 1}.jpg" width="960" height="540" alt="${t}" loading="lazy"><figcaption><b>0${i + 1}</b>${t}</figcaption></figure>`).join("")}</div>
+    </section>
+    <section class="aq-sec">
+      <div class="aq-label"><b>02</b>Screen Compositing<span>휴대폰 화면 합성</span></div>
+      <p class="ms-note">휴대폰 화면을 빨간색으로 비워 두고, <span class="nb">그 자리에 쇼핑 앱 화면을</span> <span class="nb">합성했습니다.</span> <span class="nb">흔들리는 휴대폰의 각도와</span> <span class="nb">화면 위를 지나는 손가락에 맞춰</span> <span class="nb">실제 화면처럼 보이게 했습니다.</span></p>
+      <div class="ms-two">
+        <figure class="sf-fig"><img src="img/bf-comp-before.webp" width="960" height="540" alt="합성 전: 빨간 화면의 휴대폰을 든 버스 안 장면" loading="lazy"><figcaption><b>BEFORE</b>합성 전</figcaption></figure>
+        <figure class="sf-fig"><img src="img/bf-comp-after.webp" width="960" height="540" alt="합성 후: 휴대폰에 쇼핑 앱 화면이 들어간 최종 영상 장면" loading="lazy"><figcaption><b>AFTER</b>최종 영상</figcaption></figure>
+      </div>
+    </section>
+    <section class="aq-sec">
+      <div class="aq-label"><b>03</b>Ending<span>밤에서 낮으로, 다시 시작되는 하루</span></div>
+      <figure class="sf-fig"><img src="img/bf-ending.webp" width="1440" height="810" alt="식탁 위 매일유업 제품 네 가지를 비추는 빛이 밤에서 낮으로 바뀌는 엔딩 장면" loading="lazy"></figure>
+    </section>
+    <section class="aq-sec">
+      <div class="aq-label"><b>04</b>Character<span>하루를 이끄는 인물</span></div>
+      <figure class="sf-fig"><img src="img/bf-char.jpg" width="1600" height="900" alt="아이보리 홈웨어를 입은 단발머리 인물의 얼굴과 뒷모습 시트" loading="lazy"></figure>
+    </section>
+    <section class="aq-sec">
+      <div class="aq-label"><b>05</b>Product Sheet<span>제품 시트 8종 · 기여도 100%</span>${tag("43").replace('class="slot"', 'class="slot" style="position:static"')}</div>
+      <p class="ms-note">제품의 형태와 라벨, 색을 <span class="nb">일관되게 유지하기 위해</span> <span class="nb">여러 각도로 정리한 기준 시트입니다.</span></p>
+      <div class="ms-two">${MP.map((t, i) => `<figure class="sf-fig"><img src="img/mp-${i + 1}.jpg" width="1400" height="788" alt="${t} 제품 시트" loading="lazy"><figcaption><b>${String(i + 1).padStart(2, "0")}</b>${t}</figcaption></figure>`).join("")}</div>
+    </section>
   </article>`; };
 const sanyangHTML = () => { const w = byId.maeil2; return `
   <article class="aq ms">
@@ -1807,7 +1838,7 @@ const metaHTML = t => {
   if (p.length > 1 && p[p.length - 1].length <= 8) p.splice(-2, 2, p[p.length - 2] + " / " + p[p.length - 1]);
   return p.map(x => `<span class="nb">${x}</span>`).join(" / ");
 };
-const view0 = id => IGP[id] ? caseHTML(id) + (id === "teazen" ? tzSeries() : id === "chasing" ? crFeature() : "") : id === "maeil" ? maeilHTML() : id === "maeil2" ? sanyangHTML() : id === "maeil3" ? mpHTML() : id === "gs" ? gsFeature : id === "skinfood" ? skinfoodHTML() : id === "kreassive" ? kreassiveHTML() : id === "bx" ? bxHTML() : id === "aquapick" ? aquaHTML() : id === "primera" ? primeraHTML() : id === "olive" ? oliveHTML() : detail(byId[id]);
+const view0 = id => IGP[id] ? caseHTML(id) + (id === "teazen" ? tzSeries() : id === "chasing" ? crFeature() : "") : id === "maeil" ? maeilHTML() : id === "maeil2" ? sanyangHTML() : id === "maeilbf" ? bfHTML() : id === "gs" ? gsFeature : id === "skinfood" ? skinfoodHTML() : id === "kreassive" ? kreassiveHTML() : id === "bx" ? bxHTML() : id === "aquapick" ? aquaHTML() : id === "primera" ? primeraHTML() : id === "olive" ? oliveHTML() : detail(byId[id]);
 const view = id => view0(id) + scHTML(id) + (id === "vital" ? vbExtra() : "");
 
 $("#chapters").innerHTML = CH.map(ch => `
